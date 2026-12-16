@@ -25,6 +25,12 @@ A local-first Python CLI for healthcare and shift workers to plan and track shif
 python3 -m pytest               # run the test suite
 python3 -m shift_swap.cli --help
 
+# Or install the console script
+python3 -m venv .venv
+source .venv/bin/activate
+pip install .
+shift-swap --help
+
 # Record a swap
 shift-swap add --shift "7pm-7am" --day Tuesday --partner Riley --notes "Cover for clinic"
 
@@ -41,16 +47,13 @@ shift-swap remove 1
 # Export
 shift-swap export --format json --output swaps.json
 shift-swap export --format csv --output swaps.csv
-
-# Install the console script
-pip install .   # then `shift-swap` is on PATH
 ```
 
 ## Verification results
 
 - `python3 -m pytest`: **14 passed** (entry logic: add, list, status update, remove, export JSON/CSV, invalid-status rejection, status filter, ID sequencing, JSON round-trip, missing storage file).
-- End-to-end CLI run: add two swaps, list, update status to confirmed, filter list, export CSV, remove one swap — all behaved as expected.
-- `pip install .` in an isolated venv succeeded; the `shift-swap` console script works (`add`, `list`, `--storage-file`).
+- End-to-end CLI run: add swaps, list, update status, filter list, export JSON/CSV to a new directory, remove a swap — all behaved as expected.
+- `pip install .` in an isolated, fresh venv succeeded; the `shift-swap` console script works (`add`, `list`, `--storage-file`).
 - `python3 -m shift_swap.cli` works without installation.
 
 ## Known gaps

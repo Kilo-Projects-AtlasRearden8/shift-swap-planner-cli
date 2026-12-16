@@ -1,89 +1,139 @@
 # Shift Swap Planner CLI
 
-A tiny, local-first command-line tool for healthcare and shift workers to plan and track shift swaps. Record the shift, day, swap partner, status, and notes for each swap, all stored in a local JSON file. No accounts, no API keys, no network — your data stays on your machine.
+A tiny, local-first command-line tool for healthcare and shift workers to plan and track shift swaps. Record the shift, day, swap partner, status, and notes for each swap. Everything is saved to a local JSON file on your machine — no accounts, no API keys, no network required.
 
-Built and maintained by **Asdale Dynamics, LLC** (Indiana). Part of a line of practical, beginner-friendly local-first tools.
+Built and maintained by **Asdale Dynamics, LLC** (Indiana). Plain English, step by step, never condescending.
+
+## Who this is for
+
+Nurses, EMTs, factory workers, retail staff, and anyone else who trades shifts with coworkers. If you currently track swaps in a group chat or a paper notebook, this tool gives you one searchable place to keep shift, day, partner, status, and notes — plus a way to export the record for your manager or payroll.
 
 ## The problem
 
-Nurses, EMTs, factory workers, retail staff, and other rotating-shift workers usually track shift swaps in group chats or paper notebooks. There is no single record, no per-swap status (pending / confirmed / declined), and nothing to export for a manager or payroll. This tool fixes that with a minimal CLI and local JSON storage.
+Today, most shift workers plan swaps over WhatsApp, iMessage, SMS, or paper. That works until it doesn't: details get lost, there's no status (pending / confirmed / declined), and there's nothing to show a manager when it's time to get paid or get the schedule fixed.
 
 ## Usage
 
-Install from the project folder:
+You need Python 3.9 or newer.
+
+### Install
+
+If you already have Python, create a virtual environment and install:
 
 ```bash
+python3 -m venv .venv
+source .venv/bin/activate
 pip install .
 ```
 
-Record a new shift swap:
+On Windows, activate with:
+
+```powershell
+.venv\Scripts\activate
+```
+
+If you prefer not to use a virtual environment, you can also run the tool directly from this folder:
+
+```bash
+python3 -m shift_swap.cli --help
+```
+
+### Record your first swap
 
 ```bash
 shift-swap add --shift "7pm-7am" --day "Tuesday" --partner "Riley" --notes "Cover for clinic"
 ```
 
-List all recorded swaps:
+You should see:
+
+```
+Added swap #1: 7pm-7am on Tuesday with Riley (pending).
+```
+
+### List your swaps
 
 ```bash
 shift-swap list
 ```
 
-List only pending swaps:
+Only see pending swaps:
 
 ```bash
 shift-swap list --status pending
 ```
 
-Update a swap's status (id comes from `list`):
+### Update a swap's status
+
+The number comes from `shift-swap list`:
 
 ```bash
 shift-swap status 1 --status confirmed
 ```
 
-Remove a swap:
+### Remove a swap
 
 ```bash
 shift-swap remove 1
 ```
 
-Export all swaps to JSON:
+### Export your swaps
+
+To JSON (good for backups and other tools):
 
 ```bash
 shift-swap export --format json --output swaps.json
 ```
 
-Export to CSV (opens in Excel, Google Sheets, etc.):
+To CSV (opens in Excel, Google Sheets, or Numbers):
 
 ```bash
 shift-swap export --format csv --output swaps.csv
 ```
 
-Use a custom storage file (useful for testing or multiple jobs):
+### Use a different storage file
+
+By default swaps are saved to `~/.local/share/shift-swap-planner/swaps.json`. Use a different file (handy for testing or a second job):
 
 ```bash
 shift-swap --storage-file /tmp/my-swaps.json add --shift "7am-7pm" --day "Monday" --partner "Alex"
 ```
 
-## Commands
+## Commands at a glance
 
-| Command | Purpose |
-|---------|---------|
-| `add` | Record a new shift swap (shift, day, partner, status, notes). |
+| Command | What it does |
+|---------|--------------|
+| `add` | Record a new shift swap. |
 | `list` | Show all swaps, optionally filtered by `--status`. |
-| `status` | Change a swap's status to pending, confirmed, or declined. |
-| `remove` | Delete a swap by id. |
+| `status` | Change a swap's status (pending, confirmed, or declined). |
+| `remove` | Delete a swap by its ID number. |
 | `export` | Write all swaps to a JSON or CSV file. |
 
-Status values: `pending`, `confirmed`, `declined`. New swaps default to `pending`.
+Status values: `pending`, `confirmed`, `declined`. Every new swap starts as `pending`.
 
-## Storage
+## Where your data lives
 
-Swaps are stored as JSON in `~/.local/share/shift-swap-planner/swaps.json` by default. You can override the location with the `--storage-file` flag or the `SHIFT_SWAP_STORAGE_FILE` environment variable. The file is plain JSON you can inspect or back up yourself.
+Swaps are stored as plain JSON in `~/.local/share/shift-swap-planner/swaps.json` by default. You can open that file in any text editor, back it up, or move it yourself. Use `--storage-file` to put it somewhere else.
 
-## Running tests
+What the file looks like:
+
+```json
+[
+  {
+    "id": 1,
+    "shift": "7pm-7am",
+    "day": "Tuesday",
+    "partner": "Riley",
+    "status": "confirmed",
+    "notes": "Cover for clinic",
+    "created_at": "2026-12-16T17:23:01.656964+00:00"
+  }
+]
+```
+
+## Run the tests
 
 ```bash
-python -m pytest
+python3 -m pytest
 ```
 
 ## License

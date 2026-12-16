@@ -112,10 +112,9 @@ def cmd_remove(args: argparse.Namespace) -> int:
 def cmd_export(args: argparse.Namespace) -> int:
     entries = load_entries()
     output_path = Path(args.output)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
     if args.format == "json":
-        output_path.write_text(
-            json_dumps(entries), encoding="utf-8"
-        )
+        output_path.write_text(json_dumps(entries), encoding="utf-8")
     else:  # csv
         with output_path.open("w", newline="", encoding="utf-8") as handle:
             writer = csv.DictWriter(
