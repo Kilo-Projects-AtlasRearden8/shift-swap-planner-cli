@@ -1,0 +1,2 @@
+[console_scripts]
+shift-swap = shift_swap.cli:main

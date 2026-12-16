@@ -1,0 +1,6 @@
+Problem: Healthcare and shift workers have no single place to plan shift swaps; they track them in group chats or paper notebooks, so details get lost. Real example: a nurse needs to swap her Tuesday 7pm-7am shift for a Thursday 7am-7pm shift with a coworker, but the shift, day, swap partner, status (pending/confirmed/declined), and notes live across scattered texts, and she has no way to export the record for her manager.
+Who: Nurses, EMTs, factory shift workers, retail staff, and other rotating-shift workers who need to trade shifts with coworkers.
+Today: They cope with group chats (WhatsApp/iMessage/SMS) or paper notebooks, which hurts because there is no searchable record, no per-swap status tracking, and no export for payroll or manager records.
+Alternatives: 1) Generic to-do apps (Todoist) — lack shift-specific fields like swap partner and swap status, and offer no local JSON export; 2) Calendar apps (Google Calendar) — can show shift blocks but do not track swap requests with partner names and pending/confirmed/declined status.
+Why this wins: A tiny local-first CLI stores swaps in a local JSON file, tracks status per swap, exports records to JSON/CSV, needs no account or API keys, and works offline.
+VERDICT: BUILD

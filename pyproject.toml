@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shift-swap-planner"
+version = "1.0.0"
+description = "Local-first CLI for healthcare and shift workers to plan shift swaps."
+requires-python = ">=3.9"
+authors = [{ name = "Asdale Dynamics, LLC" }]
+license = { text = "MIT" }
+
+[project.scripts]
+shift-swap = "shift_swap.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["shift_swap*"]
